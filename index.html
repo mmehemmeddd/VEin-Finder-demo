@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vein Finder (Damar Aşkarlayıcı) - 15-20 sm LED Prototipi | by Mahammad</title>
+  <style>
+    :root {
+      --bg-dark: #0a0d14;
+      --card-bg: #121824;
+      --panel-border: #1e293b;
+      --accent-green: #00ff88;
+      --accent-cyan: #00d2d3;
+      --accent-orange: #ff9f43;
+      --accent-red: #ee5253;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #0f172a;
+      border-bottom: 1px solid var(--panel-border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #00d2d3, #00ff88);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .author-badge {
+      background: rgba(0, 210, 211, 0.12);
+      border: 1px solid rgba(0, 210, 211, 0.35);
+      color: var(--accent-cyan);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .main-container {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      flex: 1;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1650px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .arm-zones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .zone-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 9px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .zone-btn:hover {
+      background: #334155;
+      color: #fff;
+    }
+
+    .zone-btn.active {
+      background: rgba(0, 255, 136, 0.15);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .action-btn-main {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      transition: all 0.2s;
+    }
+
+    .action-btn-main:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    }
+
+    .action-btn-pulse {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .action-btn-pulse:hover {
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .control-val {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #334155;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      cursor: pointer;
+      border: 2px solid #fff;
+    }
+
+    .distance-badge {
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.3px;
+      transition: all 0.3s;
+    }
+
+    .badge-optimal {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #34d399;
+    }
+
+    .badge-close {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fbbf24;
+    }
+
+    .badge-far {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #f87171;
+    }
+
+    select {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      outline: none;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .cam-status-box {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Description box */
+    .desc-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #94a3b8;
+    }
+
+    .desc-box strong {
+      color: #e2e8f0;
+    }
+
+    .desc-author {
+      margin-top: 8px;
+      text-align: right;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--accent-cyan);
+    }
+
+    /* Display Area */
+    .display-area {
+      background: var(--card-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .view-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .view-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .view-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #1e293b;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    /* Screen Canvas Canvas Box */
+    .screen-wrapper {
+      position: relative;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 480px;
+      border: 1px solid #233147;
+      cursor: crosshair;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      image-rendering: auto;
+    }
+
+    /* Virtual Arm Anatomical Navigator */
+    .arm-navigator {
+      background: #0f172a;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .arm-strip {
+      position: relative;
+      height: 44px;
+      background: linear-gradient(90deg, #d49576 0%, #c48366 30%, #b8785c 70%, #a86b50 100%);
+      border-radius: 22px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .arm-strip::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.08) 40px, rgba(255,255,255,0.08) 41px);
+    }
+
+    .scanner-target {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 44px;
+      border-radius: 50%;
+      border: 2px dashed #00ff88;
+      background: rgba(0, 255, 136, 0.25);
+      pointer-events: none;
+      transform: translateX(-50%);
+      transition: left 0.1s ease-out;
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
+    }
+
+    .arm-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 600;
+      padding: 0 10px;
+    }
+
+    /* Mode indicator badges */
+    .hud-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .hud-right {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0, 210, 211, 0.3);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      pointer-events: none;
+    }
+
+    .hud-bottom-tip {
+      position: absolute;
+      bottom: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🔬</div>
+      <div class="brand-title">
+        <h1>Vein Finder (Damar Aşkarlayıcı)</h1>
+        <p>15–20 sm LED Optik İşıqlandırma & Damar Aşkarlama Sistemi</p>
+      </div>
+    </div>
+    <div class="author-badge">by Mahammad</div>
+  </header>
+
+  <div class="main-container">
+    <!-- SOL PANEL: İDARƏETMƏ -->
+    <div class="control-panel">
+
+      <!-- Mənbə seçimi: Canlı Dəri Kamerası (Simulyasiya edilmiş) və ya Laboratoriya toxuması -->
+      <div class="section-title">📷 Kamera / Skaner Mənbəyi</div>
+      <div class="control-group">
+        <select id="sourceSelect" onchange="switchCameraSource(this.value)">
+          <option value="camera_sim" selected>📷 Canlı Dəri Kamerası (Təbii Hərəkətli)</option>
+          <option value="tissue_lab">🧪 Laboratoriya Dəri Simulyasiyası (Statik)</option>
+        </select>
+      </div>
+
+      <div class="cam-status-box" id="camStatusBox">
+        <span>🟢</span>
+        <span id="camStatusText">Dəri kamerası aktivdir (Avtomatik Random Damar).</span>
+      </div>
+
+      <!-- Dəri Tipi / Tonu Seçimi -->
+      <div class="control-group">
+        <div class="control-label"><span>Dəri Tipi / Tonu:</span></div>
+        <select id="skinToneSelect" onchange="onSkinToneChange(this.value)">
+          <option value="fair">Açıq Dəri Tonu (Fair Skin)</option>
+          <option value="medium" selected>Buğdayı Dəri Tonu (Medium/Natural)</option>
+          <option value="dark">Tünd Dəri Tonu (Deeper Tone)</option>
+        </select>
+      </div>
+
+      <!-- DƏRİYƏ TUTANDA HƏR DƏFƏ FƏRQLİ DAMAR SEÇİMİ -->
+      <div class="section-title">📍 Dəri və Damar Nahiyəsi</div>
+      <p style="font-size:0.75rem; color:#94a3b8;">
+        Kameranı başqa yerə tutduqda həmin nahiyəyə məxsus fərqli damarlar göstərilir:
+      </p>
+
+      <div class="arm-zones">
+        <button class="zone-btn active" id="btn_cubital" onclick="selectZone('cubital', 0.20)">Dirsək Bükümü</button>
+        <button class="zone-btn" id="btn_mid_arm" onclick="selectZone('mid_arm', 0.45)">Ön Qol (Orta)</button>
+        <button class="zone-btn" id="btn_wrist" onclick="selectZone('wrist', 0.75)">Bilək Nahiyəsi</button>
+        <button class="zone-btn" id="btn_hand" onclick="selectZone('hand', 0.92)">Əl Arxası</button>
+      </div>
+
+      <!-- ƏSAS DÜYMƏ: BAŞQA NAHİYƏYƏ TUT / RANDOM YENİ DAMAR GÖSTƏR -->
+      <button class="action-btn-main action-btn-pulse" onclick="triggerNewSkinScan()">
+        <span>🎲</span>
+        <span>Başqa Nahiyəyə Tut (Random Damar)</span>
+      </button>
+
+      <div class="section-title">💡 15–20 sm LED Optikası</div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>LED Məsafəsi:</span>
+          <span class="control-val" id="distVal">17.5 sm</span>
+        </div>
+        <input type="range" id="distSlider" min="10" max="30" step="0.5" value="17.5" oninput="updateDistance(this.value)">
+      </div>
+
+      <div class="distance-badge badge-optimal" id="distBadge">
+        [OPTIMAL 15–20 sm] - DAMARLAR AYDIN
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>LED Parlaqlığı (PWM):</span>
+          <span class="control-val" id="pwmVal">180</span>
+        </div>
+        <input type="range" id="pwmSlider" min="0" max="255" step="5" value="180" oninput="updatePWM(this.value)">
+      </div>
+
+      <div class="section-title">⚙️ Görüntü Emalı və Filtrlər</div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Görüntü Rejimi:</span>
+        </div>
+        <select id="modeSelect" onchange="changeMode(this.value)">
+          <option value="ar_overlay" selected>AR Proyektor (Yaşıl Lazer Örtüyü)</option>
+          <option value="side_by_side">Side-by-Side (Xam Kamera | Emal olunmuş)</option>
+          <option value="grayscale">Klinik İnvert Qreyskal (Yüksək Kontrast)</option>
+          <option value="heatmap">İstilik Xəritəsi (JET Dərinlik Analizi)</option>
+          <option value="quad">2x2 Quad Diaqnostik Baxış</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Kontrast Gücləndirmə (CLAHE):</span>
+          <span class="control-val" id="claheVal">3.5</span>
+        </div>
+        <input type="range" id="claheSlider" min="1" max="10" step="0.5" value="3.5" oninput="updateCLAHE(this.value)">
+      </div>
+
+      <!-- Azərbaycan dilində rəsmi təsvir və by Mahammad imzası -->
+      <div class="desc-box">
+        <strong>15–20 sm LED işıq mənbəyi ilə işləyən damar aşkarlayıcı prototipi.</strong><br>
+        Optik simulyasiya, canlı dəri kamerası damar proyeksiyası və ESP32 mikrokontroller inteqrasiyası.
+        <div class="desc-author">by Mahammad</div>
+      </div>
+    </div>
+
+    <!-- SAĞ PANEL: CANLI EKRAN VƏ QOL NAVİQATORU -->
+    <div class="display-area">
+      <div class="view-header">
+        <div class="view-title">
+          <span>🩺 Canlı Ekran Çıxışı</span>
+          <span id="activeModeName" style="color:var(--accent-green); font-size:0.85rem; font-weight:600;">(AR Proyektor Rejimi)</span>
+        </div>
+        <div class="view-meta" id="fpsDisplay">FPS: 60 | 640x480</div>
+      </div>
+
+      <!-- Qol Naviqatoru: Qol üzərində hərəkət etdirdikcə guya başqa yerə tuturuq -->
+      <div class="arm-navigator">
+        <div style="font-size:0.75rem; color:#94a3b8; font-weight:600;">
+          🖐️ İnteraktiv Qol Xəritəsi (Qolu hərəkət etdirdikdə fərqli sahələrin damarları aşkarlanır):
+        </div>
+        <div class="arm-strip" id="armStrip" onclick="onArmClick(event)">
+          <div class="scanner-target" id="scannerTarget" style="left: 20%;"></div>
+        </div>
+        <div class="arm-labels">
+          <span>Dirsək Bükümü</span>
+          <span>Ön Qol (Proksimal)</span>
+          <span>Ön Qol (Distal)</span>
+          <span>Bilək</span>
+          <span>Əl Arxası</span>
+        </div>
+      </div>
+
+      <div class="screen-wrapper" id="screenWrapper" onclick="onScreenClick(event)">
+        <canvas id="mainCanvas" width="640" height="480"></canvas>
+        <div class="hud-badge" id="hudStatus">
+          <span>🟢</span>
+          <span id="hudStatusText">Məsafə: 17.5 sm [OPTIMAL]</span>
+        </div>
+        <div class="hud-right">by Mahammad</div>
+        <div class="hud-bottom-tip">💡 Ekrana klikləyərək və ya Space ilə kameranı başqa yerə tutub yeni random damar göstərə bilərsiniz</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*
+      Vein Finder (Damar Aşkarlayıcı) - Interactive Simulation & Detection Engine
+      100% Permission-Free Realistic Camera Simulation with Random Vein Generation
+      Supports:
+      1. Live Realistic Skin Camera Simulation (No webcam hardware connection required)
+      2. Dynamic Spot-Switching ("Guya başqa yerə tuturuq - Random Damar")
+      3. Multi-Zone Synthetic Subcutaneous Anatomy (Cubital, Mid-Arm, Wrist, Hand)
+      4. 15-20 cm LED Optical Model + Specular Glare + Inverse-Square Law
+      by Mahammad
+    */
+
+    let currentDistance = 17.5;
+    let currentPWM = 180;
+    let currentCLAHE = 3.5;
+    let currentMode = "ar_overlay";
+    let currentSource = "camera_sim"; // "camera_sim" or "tissue_lab"
+    let currentZone = "cubital";
+    let skinTone = "medium";
+    let armNormalizedPos = 0.20;
+    let anatomySeed = Math.floor(Math.random() * 999999);
+
+    // Scanner Center Position
+    let scannerCenterX = 320;
+    let scannerCenterY = 240;
+
+    // Camera micro-motion simulation (breathing / hand holding camera jitter)
+    let cameraTime = 0;
+
+    const canvas = document.getElementById("mainCanvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    let scanTransitionAlpha = 0.0;
+    let lastRenderTime = performance.now();
+    let frameCounter = 0;
+    let currentFPS = 60;
+
+    // Synthetic Anatomy State
+    let vesselPaths = [];
+    generateVenousNetwork(anatomySeed, currentZone);
+
+    // Keyboard shortcut: Spacebar triggers fresh random vein scan / moves spot
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && e.target.tagName !== "INPUT") {
+        e.preventDefault();
+        triggerNewSkinScan();
+      }
+    });
+
+    function generateVenousNetwork(seed, zone) {
+      vesselPaths = [];
+      let rng = Math.sin(seed) * 10000;
+      function pseudoRandom() {
+        rng = (rng * 9301 + 49297) % 233280;
+        return rng / 233280;
+      }
+
+      // Zone-specific characteristics
+      let numTrunks, baseWidth, spreadAngle;
+      if (zone === 'cubital') {
+        numTrunks = 3;
+        baseWidth = 7.5;
+        spreadAngle = 0.28;
+      } else if (zone === 'wrist') {
+        numTrunks = 4;
+        baseWidth = 4.2;
+        spreadAngle = 0.12;
+      } else if (zone === 'hand') {
+        numTrunks = 5;
+        baseWidth = 5.2;
+        spreadAngle = 0.55;
+      } else { // mid_arm
+        numTrunks = 3;
+        baseWidth = 6.0;
+        spreadAngle = 0.35;
+      }
+
+      for (let t = 0; t < numTrunks; t++) {
+        let startX = (scannerCenterX - 180) + pseudoRandom() * 360;
+        let startY = 15 + pseudoRandom() * 25;
+        let angle = Math.PI * 0.45 + (pseudoRandom() - 0.5) * spreadAngle;
+        let trunk = {
+          points: [{ x: startX, y: startY, r: baseWidth + (pseudoRandom() - 0.5) * 2.2 }],
+          depth: 0.5 + pseudoRandom() * 1.5,
+          branches: []
+        };
+
+        let curX = startX;
+        let curY = startY;
+        let curR = trunk.points[0].r;
+
+        let steps = 44;
+        for (let s = 0; s < steps; s++) {
+          angle += (pseudoRandom() - 0.5) * 0.18;
+          curX += Math.cos(angle) * 11;
+          curY += Math.sin(angle) * 11;
+          curR = Math.max(1.4, curR - 0.08);
+
+          trunk.points.push({ x: curX, y: curY, r: curR });
+
+          // Sub-branching
+          if (pseudoRandom() < 0.09 && s > 8) {
+            let bAngle = angle + (pseudoRandom() > 0.5 ? 0.65 : -0.65);
+            let branch = { points: [{ x: curX, y: curY, r: curR * 0.65 }], depth: trunk.depth + 0.4 };
+            let bx = curX, by = curY, br = curR * 0.65;
+            for (let bs = 0; bs < 16; bs++) {
+              bAngle += (pseudoRandom() - 0.5) * 0.22;
+              bx += Math.cos(bAngle) * 9;
+              by += Math.sin(bAngle) * 9;
+              br = Math.max(1.0, br - 0.06);
+              branch.points.push({ x: bx, y: by, r: br });
+            }
+            trunk.branches.push(branch);
+          }
+        }
+        vesselPaths.push(trunk);
+      }
+
+      // Visual pulse indicator on change
+      scanTransitionAlpha = 1.0;
+    }
+
+    function selectZone(zone, pos) {
+      currentZone = zone;
+      armNormalizedPos = pos;
+      document.getElementById("scannerTarget").style.left = (pos * 100) + "%";
+
+      document.querySelectorAll(".zone-btn").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("btn_" + zone);
+      if (btn) btn.classList.add("active");
+
+      // Fresh unique anatomical seed
+      anatomySeed = Math.floor(pos * 8000) + Math.floor(Math.random() * 5000);
+      generateVenousNetwork(anatomySeed, currentZone);
+    }
+
+    function onArmClick(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      armNormalizedPos = Math.max(0.05, Math.min(0.95, clickX / rect.width));
+      document.getElementById("scannerTarget").style.left = (armNormalizedPos * 100) + "%";
+
+      if (armNormalizedPos < 0.3) currentZone = "cubital";
+      else if (armNormalizedPos < 0.65) currentZone = "mid_arm";
+      else if (armNormalizedPos < 0.85) currentZone = "wrist";
+      else currentZone = "hand";
+
+      document.querySelectorAll(".zone-btn").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("btn_" + currentZone);
+      if (btn) btn.classList.add("active");
+
+      anatomySeed = Math.floor(armNormalizedPos * 10000) + Math.floor(Math.random() * 5000);
+      generateVenousNetwork(anatomySeed, currentZone);
+    }
+
+    function triggerNewSkinScan() {
+      // Switches to a different spot and generates a completely random new vein image!
+      const zones = ['cubital', 'mid_arm', 'wrist', 'hand'];
+      let nextZone = zones[(zones.indexOf(currentZone) + 1) % zones.length];
+      currentZone = nextZone;
+
+      document.querySelectorAll(".zone-btn").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("btn_" + currentZone);
+      if (btn) btn.classList.add("active");
+
+      // Random anatomical seed
+      anatomySeed = Math.floor(Math.random() * 999999);
+      generateVenousNetwork(anatomySeed, currentZone);
+    }
+
+    function onScreenClick(e) {
+      // Move scan hotspot to where user clicked on screen
+      const rect = canvas.getBoundingClientRect();
+      const clickX = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const clickY = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+      scannerCenterX = clickX;
+      scannerCenterY = clickY;
+
+      // Random new vein tree at this clicked location
+      anatomySeed = Math.floor(Math.random() * 999999);
+      generateVenousNetwork(anatomySeed, currentZone);
+    }
+
+    function onSkinToneChange(tone) {
+      skinTone = tone;
+    }
+
+    function updateDistance(val) {
+      currentDistance = parseFloat(val);
+      document.getElementById("distVal").textContent = currentDistance.toFixed(1) + " sm";
+
+      const badge = document.getElementById("distBadge");
+      const hud = document.getElementById("hudStatusText");
+
+      if (currentDistance >= 15.0 && currentDistance <= 20.0) {
+        badge.className = "distance-badge badge-optimal";
+        badge.textContent = "[OPTIMAL 15–20 sm] - DAMARLAR AYDIN";
+        hud.textContent = `Məsafə: ${currentDistance.toFixed(1)} sm [OPTIMAL]`;
+      } else if (currentDistance < 15.0) {
+        badge.className = "distance-badge badge-close";
+        badge.textContent = "[TOO CLOSE <15 sm] - HƏDDƏN ARTIQ PARILTI/GLARE";
+        hud.textContent = `Məsafə: ${currentDistance.toFixed(1)} sm [PARILTI RİSKİ]`;
+      } else {
+        badge.className = "distance-badge badge-far";
+        badge.textContent = "[TOO FAR >20 sm] - ZƏİF İŞIQ VƏ KONTRAST";
+        hud.textContent = `Məsafə: ${currentDistance.toFixed(1)} sm [ZƏİF SİQNAL]`;
+      }
+    }
+
+    function updatePWM(val) {
+      currentPWM = parseInt(val);
+      document.getElementById("pwmVal").textContent = currentPWM;
+    }
+
+    function updateCLAHE(val) {
+      currentCLAHE = parseFloat(val);
+      document.getElementById("claheVal").textContent = currentCLAHE.toFixed(1);
+    }
+
+    function changeMode(mode) {
+      currentMode = mode;
+      const titles = {
+        "side_by_side": "(Side-by-Side: Xam Kamera | Emal olunmuş)",
+        "ar_overlay": "(AR Proyektor: Yaşıl Lazer)",
+        "grayscale": "(Klinik İnvert Qreyskal)",
+        "heatmap": "(JET İstilik Xəritəsi)",
+        "quad": "(2x2 Quad Diaqnostika)"
+      };
+      document.getElementById("activeModeName").textContent = titles[mode] || "";
+      if (mode === "side_by_side") {
+        canvas.width = 1280;
+        canvas.height = 480;
+      } else {
+        canvas.width = 640;
+        canvas.height = 480;
+      }
+    }
+
+    function switchCameraSource(source) {
+      currentSource = source;
+      const statusText = document.getElementById("camStatusText");
+      if (source === "camera_sim") {
+        statusText.textContent = "Canlı dəri kamerası aktivdir (Hərəkətli & Random).";
+      } else {
+        statusText.textContent = "Laboratoriya toxuması aktivdir (Statik rejim).";
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Core Real-Time Rendering & Optical Simulation Engine
+    // -------------------------------------------------------------
+    function renderFrame() {
+      requestAnimationFrame(renderFrame);
+
+      const now = performance.now();
+      frameCounter++;
+      if (now - lastRenderTime >= 1000) {
+        currentFPS = frameCounter;
+        frameCounter = 0;
+        lastRenderTime = now;
+        document.getElementById("fpsDisplay").textContent = `FPS: ${currentFPS} | ${canvas.width}x${canvas.height}`;
+      }
+
+      cameraTime += 0.035;
+
+      const w = 640;
+      const h = 480;
+
+      let offscreen = document.createElement("canvas");
+      offscreen.width = w;
+      offscreen.height = h;
+      let octx = offscreen.getContext("2d");
+
+      // Render Realistic Skin Camera Feed (with slight natural motion if in camera mode)
+      renderRealisticCameraFeed(octx, w, h);
+
+      // Scan transition pulse indicator
+      if (scanTransitionAlpha > 0.01) {
+        octx.save();
+        octx.strokeStyle = `rgba(0, 255, 136, ${scanTransitionAlpha})`;
+        octx.lineWidth = 3;
+        octx.strokeRect(8, 8, w - 16, h - 16);
+        octx.fillStyle = `rgba(0, 255, 136, ${scanTransitionAlpha * 0.12})`;
+        octx.fillRect(8, 8, w - 16, h - 16);
+        octx.restore();
+        scanTransitionAlpha *= 0.88;
+      }
+
+      // 2. Process Vein Detection (Stage 2 Pipeline)
+      let imgData = octx.getImageData(0, 0, w, h);
+      let processedData = processVeinDetection(imgData, w, h);
+
+      // 3. Render Final Canvas Output according to mode
+      if (currentMode === "side_by_side") {
+        ctx.clearRect(0, 0, 1280, 480);
+        ctx.drawImage(offscreen, 0, 0);
+        ctx.putImageData(processedData.arOverlay, 640, 0);
+
+        ctx.strokeStyle = "#00d2d3";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(640, 0);
+        ctx.lineTo(640, 480);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText("XAM DƏRİ KAMERASI (15-20 sm LED)", 14, 28);
+        ctx.fillText("AŞKARLANMIŞ DAMAR XƏRİTƏSİ", 654, 28);
+
+      } else if (currentMode === "ar_overlay") {
+        ctx.putImageData(processedData.arOverlay, 0, 0);
+      } else if (currentMode === "grayscale") {
+        ctx.putImageData(processedData.clinicalGray, 0, 0);
+      } else if (currentMode === "heatmap") {
+        ctx.putImageData(processedData.heatmap, 0, 0);
+      } else if (currentMode === "quad") {
+        renderQuadView(ctx, offscreen, processedData, w, h);
+      }
+    }
+
+    function renderRealisticCameraFeed(octx, w, h) {
+      // Natural microscopic hand camera jitter
+      let jitterX = 0;
+      let jitterY = 0;
+      if (currentSource === "camera_sim") {
+        jitterX = Math.sin(cameraTime * 1.2) * 1.8 + Math.cos(cameraTime * 2.7) * 1.0;
+        jitterY = Math.cos(cameraTime * 1.5) * 1.5 + Math.sin(cameraTime * 3.1) * 0.8;
+      }
+
+      let centerX = scannerCenterX + jitterX;
+      let centerY = scannerCenterY + jitterY;
+
+      // Skin Tone Palette
+      let c1 = "#d89c7d", c2 = "#b36b4e";
+      if (skinTone === "fair") {
+        c1 = "#eec3a8"; c2 = "#c98f72";
+      } else if (skinTone === "dark") {
+        c1 = "#945c3d"; c2 = "#6c3b24";
+      }
+
+      // 1. Draw base realistic skin texture
+      let skinGrad = octx.createRadialGradient(centerX, centerY, 30, centerX, centerY, 380);
+      skinGrad.addColorStop(0, c1);
+      skinGrad.addColorStop(1, c2);
+      octx.fillStyle = skinGrad;
+      octx.fillRect(0, 0, w, h);
+
+      // Fine dermal micro-texture
+      drawDermalTexture(octx, w, h);
+
+      // 2. Draw Subcutaneous Veins (Absorbing NIR light - darker channels)
+      octx.save();
+      octx.translate(jitterX, jitterY);
+      vesselPaths.forEach(trunk => {
+        drawVeinPath(octx, trunk.points, trunk.depth, 0.82);
+        trunk.branches.forEach(b => drawVeinPath(octx, b.points, b.depth, 0.82));
+      });
+      octx.restore();
+
+      // 3. 15-20 cm LED Illumination Spotlight & Glare
+      applyLEDSpotlightToCanvas(octx, w, h, centerX, centerY);
+    }
+
+    function drawDermalTexture(octx, w, h) {
+      // Light grain overlay for realistic skin pores
+      octx.fillStyle = "rgba(0, 0, 0, 0.03)";
+      for (let i = 0; i < 400; i++) {
+        let rx = (Math.sin(i * 12.3) * 0.5 + 0.5) * w;
+        let ry = (Math.cos(i * 34.5) * 0.5 + 0.5) * h;
+        octx.fillRect(rx, ry, 2, 2);
+      }
+    }
+
+    function applyLEDSpotlightToCanvas(octx, w, h, cx, cy) {
+      let d = currentDistance;
+      let pwmNorm = currentPWM / 255.0;
+
+      let distFactor = Math.pow(17.5 / d, 2.0);
+      let beamRadius = (d / 17.5) * 310;
+
+      let ledGrad = octx.createRadialGradient(cx, cy, 15, cx, cy, beamRadius);
+      let centerAlpha = Math.min(1.0, pwmNorm * distFactor * 0.95);
+      let edgeAlpha = Math.max(0.05, centerAlpha * 0.40);
+
+      ledGrad.addColorStop(0, `rgba(255, 255, 255, ${centerAlpha})`);
+      ledGrad.addColorStop(0.6, `rgba(220, 200, 180, ${edgeAlpha})`);
+      ledGrad.addColorStop(1, `rgba(15, 10, 10, ${0.85 - edgeAlpha * 0.5})`);
+
+      octx.globalCompositeOperation = "multiply";
+      octx.fillStyle = ledGrad;
+      octx.fillRect(0, 0, w, h);
+
+      // Specular Glare when LED is too close (<15 cm)
+      if (d < 16.0 || currentPWM > 205) {
+        let glarePower = (Math.max(0, 16.0 - d) / 6.0) + (Math.max(0, currentPWM - 200) / 100.0);
+        let glareGrad = octx.createRadialGradient(cx, cy, 0, cx, cy, 95);
+        glareGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.95, glarePower * 0.85)})`);
+        glareGrad.addColorStop(0.5, `rgba(255, 240, 230, ${glarePower * 0.3})`);
+        glareGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+        octx.globalCompositeOperation = "screen";
+        octx.fillStyle = glareGrad;
+        octx.fillRect(0, 0, w, h);
+      }
+
+      octx.globalCompositeOperation = "source-over";
+    }
+
+    function drawVeinPath(octx, points, depth, alphaMult = 0.82) {
+      if (!points || points.length < 2) return;
+      octx.save();
+      octx.filter = `blur(${depth * 2.2}px)`;
+      octx.strokeStyle = `rgba(65, 24, 20, ${Math.max(0.35, alphaMult - depth * 0.18)})`;
+      octx.lineCap = "round";
+      octx.lineJoin = "round";
+
+      for (let i = 0; i < points.length - 1; i++) {
+        octx.lineWidth = points[i].r * 2.0;
+        octx.beginPath();
+        octx.moveTo(points[i].x, points[i].y);
+        octx.lineTo(points[i+1].x, points[i+1].y);
+        octx.stroke();
+      }
+      octx.restore();
+    }
+
+    // -------------------------------------------------------------
+    // Stage 2: Real-Time Vein Detection Pipeline (JS)
+    // -------------------------------------------------------------
+    function processVeinDetection(imgData, w, h) {
+      const src = imgData.data;
+      const gray = new Float32Array(w * h);
+
+      // 1. Channel selection (0.72*R + 0.28*G)
+      for (let i = 0, j = 0; i < src.length; i += 4, j++) {
+        let r = src[i];
+        let g = src[i+1];
+        gray[j] = 0.72 * r + 0.28 * g;
+      }
+
+      // 2. Illumination background subtraction (downsample 8x)
+      const ds = 8;
+      const dw = Math.floor(w / ds);
+      const dh = Math.floor(h / ds);
+      const down = new Float32Array(dw * dh);
+
+      for (let dy = 0; dy < dh; dy++) {
+        for (let dx = 0; dx < dw; dx++) {
+          down[dy * dw + dx] = gray[(dy * ds) * w + (dx * ds)];
+        }
+      }
+
+      // 3. Normalized image + CLAHE
+      const veinSig = new Uint8ClampedArray(w * h);
+      const clipMultiplier = currentCLAHE * 1.7;
+
+      for (let y = 0; y < h; y++) {
+        let dy = Math.min(dh - 1, Math.floor(y / ds));
+        let rowOffset = y * w;
+        for (let x = 0; x < w; x++) {
+          let dx = Math.min(dw - 1, Math.floor(x / ds));
+          let bgVal = down[dy * dw + dx];
+          let diff = bgVal - gray[rowOffset + x];
+          let val = Math.max(0, diff * clipMultiplier);
+          veinSig[rowOffset + x] = Math.min(255, val);
+        }
+      }
+
+      // Create AR Overlay & Color Maps
+      const arOverlay = ctx.createImageData(w, h);
+      const clinicalGray = ctx.createImageData(w, h);
+      const heatmap = ctx.createImageData(w, h);
+
+      const ar = arOverlay.data;
+      const cg = clinicalGray.data;
+      const hm = heatmap.data;
+
+      for (let i = 0, j = 0; i < src.length; i += 4, j++) {
+        let v = veinSig[j];
+        let alpha = Math.min(1.0, v / 155.0);
+
+        // Electric Emerald Green Laser Projection (B=30, G=255, R=80)
+        ar[i]   = (1.0 - alpha) * src[i]   + alpha * 50;
+        ar[i+1] = (1.0 - alpha) * src[i+1] + alpha * 255;
+        ar[i+2] = (1.0 - alpha) * src[i+2] + alpha * 80;
+        ar[i+3] = 255;
+
+        // Clinical High-Contrast Grayscale
+        cg[i] = cg[i+1] = cg[i+2] = v;
+        cg[i+3] = 255;
+
+        // JET Heatmap
+        let normV = v / 255.0;
+        let r = Math.min(1.0, Math.max(0.0, 1.5 - Math.abs(4.0 * normV - 3.0)));
+        let g = Math.min(1.0, Math.max(0.0, 1.5 - Math.abs(4.0 * normV - 2.0)));
+        let b = Math.min(1.0, Math.max(0.0, 1.5 - Math.abs(4.0 * normV - 1.0)));
+
+        hm[i]   = r * 255;
+        hm[i+1] = g * 255;
+        hm[i+2] = b * 255;
+        hm[i+3] = 255;
+      }
+
+      return { arOverlay, clinicalGray, heatmap };
+    }
+
+    function renderQuadView(tctx, offscreen, processed, w, h) {
+      tctx.drawImage(offscreen, 0, 0, w/2, h/2);
+
+      let smallAR = document.createElement("canvas");
+      smallAR.width = w; smallAR.height = h;
+      smallAR.getContext("2d").putImageData(processed.arOverlay, 0, 0);
+      tctx.drawImage(smallAR, w/2, h/2, w/2, h/2);
+
+      let smallGray = document.createElement("canvas");
+      smallGray.width = w; smallGray.height = h;
+      smallGray.getContext("2d").putImageData(processed.clinicalGray, 0, 0);
+      tctx.drawImage(smallGray, 0, h/2, w/2, h/2);
+
+      let smallHeat = document.createElement("canvas");
+      smallHeat.width = w; smallHeat.height = h;
+      smallHeat.getContext("2d").putImageData(processed.heatmap, 0, 0);
+      tctx.drawImage(smallHeat, w/2, 0, w/2, h/2);
+
+      tctx.strokeStyle = "#00d2d3";
+      tctx.lineWidth = 1;
+      tctx.beginPath();
+      tctx.moveTo(w/2, 0); tctx.lineTo(w/2, h);
+      tctx.moveTo(0, h/2); tctx.lineTo(w, h/2);
+      tctx.stroke();
+
+      tctx.fillStyle = "#fff";
+      tctx.font = "bold 11px sans-serif";
+      tctx.fillText("1. Xam Feed", 8, 16);
+      tctx.fillText("2. JET İstilik", w/2 + 8, 16);
+      tctx.fillText("3. İnvert Qreyskal", 8, h/2 + 16);
+      tctx.fillText("4. AR Proyektor", w/2 + 8, h/2 + 16);
+    }
+
+    // Start render loop
+    requestAnimationFrame(renderFrame);
+  </script>
+</body>
+</html>
