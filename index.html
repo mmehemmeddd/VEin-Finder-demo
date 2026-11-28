@@ -6,14 +6,14 @@
   <title>Vein Finder (Damar Aşkarlayıcı) - 15-20 sm LED Prototipi | by Mahammad</title>
   <style>
     :root {
-      --bg-dark: #0a0d14;
-      --card-bg: #121824;
+      --bg-dark: #07090e;
+      --card-bg: #0f1523;
       --panel-border: #1e293b;
       --accent-green: #00ff88;
       --accent-cyan: #00d2d3;
       --accent-orange: #ff9f43;
       --accent-red: #ee5253;
-      --text-main: #f1f5f9;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
 
@@ -34,14 +34,14 @@
     }
 
     header {
-      background: #0f172a;
+      background: #0d1322;
       border-bottom: 1px solid var(--panel-border);
       padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand {
@@ -51,54 +51,56 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       background: linear-gradient(135deg, #00d2d3, #00ff88);
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 22px;
       color: #000;
       font-weight: bold;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
     }
 
     .brand-title h1 {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
       letter-spacing: -0.5px;
       color: #fff;
     }
 
     .brand-title p {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--accent-cyan);
       font-weight: 600;
     }
 
     .author-badge {
       background: rgba(0, 210, 211, 0.12);
-      border: 1px solid rgba(0, 210, 211, 0.35);
+      border: 1px solid rgba(0, 210, 211, 0.4);
       color: var(--accent-cyan);
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       letter-spacing: 0.5px;
+      white-space: nowrap;
     }
 
     .main-container {
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 360px 1fr;
       flex: 1;
-      gap: 16px;
-      padding: 16px;
-      max-width: 1650px;
+      gap: 18px;
+      padding: 18px;
+      max-width: 1700px;
       margin: 0 auto;
       width: 100%;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1060px) {
       .main-container {
         grid-template-columns: 1fr;
       }
@@ -112,11 +114,11 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     .section-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--accent-cyan);
@@ -135,12 +137,12 @@
     }
 
     .zone-btn {
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #182234;
+      border: 1px solid #2d3b52;
       color: #cbd5e1;
       padding: 9px 8px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -148,14 +150,15 @@
     }
 
     .zone-btn:hover {
-      background: #334155;
+      background: #25334a;
       color: #fff;
     }
 
     .zone-btn.active {
-      background: rgba(0, 255, 136, 0.15);
+      background: rgba(0, 255, 136, 0.18);
       border-color: var(--accent-green);
       color: var(--accent-green);
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
     }
 
     .action-btn-main {
@@ -163,31 +166,31 @@
       background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
       border: none;
-      padding: 12px;
+      padding: 13px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
       transition: all 0.2s;
     }
 
     .action-btn-main:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
     }
 
     .action-btn-pulse {
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
     }
 
     .action-btn-pulse:hover {
-      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
     }
 
     .control-group {
@@ -214,7 +217,7 @@
       width: 100%;
       height: 6px;
       border-radius: 3px;
-      background: #334155;
+      background: #25334a;
       outline: none;
     }
 
@@ -227,6 +230,7 @@
       background: var(--accent-cyan);
       cursor: pointer;
       border: 2px solid #fff;
+      box-shadow: 0 0 6px rgba(0, 210, 211, 0.5);
     }
 
     .distance-badge {
@@ -258,8 +262,8 @@
     }
 
     select {
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #182234;
+      border: 1px solid #2d3b52;
       color: #fff;
       padding: 9px 12px;
       border-radius: 6px;
@@ -269,22 +273,10 @@
       cursor: pointer;
     }
 
-    .cam-status-box {
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid #475569;
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     /* Description box */
     .desc-box {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid #334155;
+      background: rgba(13, 19, 34, 0.85);
+      border: 1px solid #233147;
       border-radius: 8px;
       padding: 12px;
       font-size: 0.78rem;
@@ -299,7 +291,7 @@
     .desc-author {
       margin-top: 8px;
       text-align: right;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       font-style: italic;
       color: var(--accent-cyan);
@@ -314,7 +306,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     .view-header {
@@ -337,36 +329,36 @@
     .view-meta {
       font-size: 0.8rem;
       color: var(--text-muted);
-      background: #1e293b;
+      background: #182234;
       padding: 4px 10px;
       border-radius: 4px;
       font-family: monospace;
     }
 
-    /* Screen Canvas Canvas Box */
+    /* Screen Canvas Box */
     .screen-wrapper {
       position: relative;
-      background: #000;
-      border-radius: 8px;
+      background: #020408;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 480px;
+      min-height: 500px;
       border: 1px solid #233147;
       cursor: crosshair;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
     }
 
     canvas {
       max-width: 100%;
       height: auto;
       display: block;
-      image-rendering: auto;
     }
 
     /* Virtual Arm Anatomical Navigator */
     .arm-navigator {
-      background: #0f172a;
+      background: #0d1322;
       border: 1px solid var(--panel-border);
       border-radius: 8px;
       padding: 12px;
@@ -378,7 +370,7 @@
     .arm-strip {
       position: relative;
       height: 44px;
-      background: linear-gradient(90deg, #d49576 0%, #c48366 30%, #b8785c 70%, #a86b50 100%);
+      background: linear-gradient(90deg, #d89c7d 0%, #c48366 30%, #b8785c 70%, #a86b50 100%);
       border-radius: 22px;
       box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
       cursor: pointer;
@@ -399,11 +391,11 @@
       width: 44px;
       border-radius: 50%;
       border: 2px dashed #00ff88;
-      background: rgba(0, 255, 136, 0.25);
+      background: rgba(0, 255, 136, 0.3);
       pointer-events: none;
       transform: translateX(-50%);
       transition: left 0.1s ease-out;
-      box-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.6);
     }
 
     .arm-labels {
@@ -420,45 +412,49 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
+      background: rgba(10, 15, 26, 0.85);
+      backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #fff;
       display: flex;
       align-items: center;
       gap: 6px;
       pointer-events: none;
+      z-index: 10;
     }
 
     .hud-right {
       position: absolute;
       top: 14px;
       right: 14px;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(0, 210, 211, 0.3);
-      padding: 6px 12px;
+      background: rgba(10, 15, 26, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(0, 210, 211, 0.4);
+      padding: 6px 14px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent-cyan);
       pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
     }
 
     .hud-bottom-tip {
       position: absolute;
       bottom: 12px;
-      background: rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #94a3b8;
-      font-size: 0.75rem;
-      padding: 5px 12px;
+      background: rgba(10, 15, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      padding: 6px 14px;
       border-radius: 14px;
       pointer-events: none;
+      z-index: 10;
     }
   </style>
 </head>
@@ -479,26 +475,21 @@
     <!-- SOL PANEL: İDARƏETMƏ -->
     <div class="control-panel">
 
-      <!-- Mənbə seçimi: Canlı Dəri Kamerası (Simulyasiya edilmiş) və ya Laboratoriya toxuması -->
-      <div class="section-title">📷 Kamera / Skaner Mənbəyi</div>
+      <!-- Mənbə seçimi -->
+      <div class="section-title">📷 Skaner / Kamera Rejimi</div>
       <div class="control-group">
         <select id="sourceSelect" onchange="switchCameraSource(this.value)">
-          <option value="camera_sim" selected>📷 Canlı Dəri Kamerası (Təbii Hərəkətli)</option>
+          <option value="camera_sim" selected>📷 Canlı Dəri Kamerası (Hərəkətli & Təbii)</option>
           <option value="tissue_lab">🧪 Laboratoriya Dəri Simulyasiyası (Statik)</option>
         </select>
       </div>
 
-      <div class="cam-status-box" id="camStatusBox">
-        <span>🟢</span>
-        <span id="camStatusText">Dəri kamerası aktivdir (Avtomatik Random Damar).</span>
-      </div>
-
       <!-- Dəri Tipi / Tonu Seçimi -->
       <div class="control-group">
-        <div class="control-label"><span>Dəri Tipi / Tonu:</span></div>
+        <div class="control-label"><span>Dəri Tonu:</span></div>
         <select id="skinToneSelect" onchange="onSkinToneChange(this.value)">
           <option value="fair">Açıq Dəri Tonu (Fair Skin)</option>
-          <option value="medium" selected>Buğdayı Dəri Tonu (Medium/Natural)</option>
+          <option value="medium" selected>Buğdayı Dəri Tonu (Təbii Ton)</option>
           <option value="dark">Tünd Dəri Tonu (Deeper Tone)</option>
         </select>
       </div>
@@ -506,7 +497,7 @@
       <!-- DƏRİYƏ TUTANDA HƏR DƏFƏ FƏRQLİ DAMAR SEÇİMİ -->
       <div class="section-title">📍 Dəri və Damar Nahiyəsi</div>
       <p style="font-size:0.75rem; color:#94a3b8;">
-        Kameranı başqa yerə tutduqda həmin nahiyəyə məxsus fərqli damarlar göstərilir:
+        Kameranı başqa yerə tutduqda fərqli damarlar aşkarlanır:
       </p>
 
       <div class="arm-zones">
@@ -544,33 +535,42 @@
         <input type="range" id="pwmSlider" min="0" max="255" step="5" value="180" oninput="updatePWM(this.value)">
       </div>
 
-      <div class="section-title">⚙️ Görüntü Emalı və Filtrlər</div>
+      <div class="section-title">⚙️ Damar İntensivliyi və Filtrlər</div>
 
       <div class="control-group">
         <div class="control-label">
           <span>Görüntü Rejimi:</span>
         </div>
         <select id="modeSelect" onchange="changeMode(this.value)">
-          <option value="ar_overlay" selected>AR Proyektor (Yaşıl Lazer Örtüyü)</option>
-          <option value="side_by_side">Side-by-Side (Xam Kamera | Emal olunmuş)</option>
-          <option value="grayscale">Klinik İnvert Qreyskal (Yüksək Kontrast)</option>
-          <option value="heatmap">İstilik Xəritəsi (JET Dərinlik Analizi)</option>
-          <option value="quad">2x2 Quad Diaqnostik Baxış</option>
+          <option value="ar_overlay" selected>✨ AR Proyektor (Aydın Yaşıl Lazer Örtüyü)</option>
+          <option value="side_by_side">⚖️ Side-by-Side (Xam LED | Aşkarlanmış Damar)</option>
+          <option value="grayscale">🔬 Klinik İnvert Qreyskal (Yüksək Kontrast)</option>
+          <option value="heatmap">🌡️ İstilik Xəritəsi (JET Dərinlik Analizi)</option>
+          <option value="quad">🔲 2x2 Quad Diaqnostik Baxış</option>
         </select>
+      </div>
+
+      <!-- Damarın Aydınlığı / Parlaqlığı Slayderi -->
+      <div class="control-group">
+        <div class="control-label">
+          <span>Damar Aydınlığı (Kontrast):</span>
+          <span class="control-val" id="clarityVal">100%</span>
+        </div>
+        <input type="range" id="claritySlider" min="40" max="180" step="5" value="100" oninput="updateClarity(this.value)">
       </div>
 
       <div class="control-group">
         <div class="control-label">
-          <span>Kontrast Gücləndirmə (CLAHE):</span>
-          <span class="control-val" id="claheVal">3.5</span>
+          <span>Damar Qalınlığı:</span>
+          <span class="control-val" id="thicknessVal">Normal</span>
         </div>
-        <input type="range" id="claheSlider" min="1" max="10" step="0.5" value="3.5" oninput="updateCLAHE(this.value)">
+        <input type="range" id="thicknessSlider" min="1" max="3" step="1" value="2" oninput="updateThickness(this.value)">
       </div>
 
       <!-- Azərbaycan dilində rəsmi təsvir və by Mahammad imzası -->
       <div class="desc-box">
         <strong>15–20 sm LED işıq mənbəyi ilə işləyən damar aşkarlayıcı prototipi.</strong><br>
-        Optik simulyasiya, canlı dəri kamerası damar proyeksiyası və ESP32 mikrokontroller inteqrasiyası.
+        Optik simulyasiya, aydın damar proyeksiyası və ESP32 mikrokontroller inteqrasiyası.
         <div class="desc-author">by Mahammad</div>
       </div>
     </div>
@@ -582,10 +582,10 @@
           <span>🩺 Canlı Ekran Çıxışı</span>
           <span id="activeModeName" style="color:var(--accent-green); font-size:0.85rem; font-weight:600;">(AR Proyektor Rejimi)</span>
         </div>
-        <div class="view-meta" id="fpsDisplay">FPS: 60 | 640x480</div>
+        <div class="view-meta" id="fpsDisplay">FPS: 60 | 640x480 (GPU Sürətləndirilmiş)</div>
       </div>
 
-      <!-- Qol Naviqatoru: Qol üzərində hərəkət etdirdikcə guya başqa yerə tuturuq -->
+      <!-- Qol Naviqatoru -->
       <div class="arm-navigator">
         <div style="font-size:0.75rem; color:#94a3b8; font-weight:600;">
           🖐️ İnteraktiv Qol Xəritəsi (Qolu hərəkət etdirdikdə fərqli sahələrin damarları aşkarlanır):
@@ -609,53 +609,45 @@
           <span id="hudStatusText">Məsafə: 17.5 sm [OPTIMAL]</span>
         </div>
         <div class="hud-right">by Mahammad</div>
-        <div class="hud-bottom-tip">💡 Ekrana klikləyərək və ya Space ilə kameranı başqa yerə tutub yeni random damar göstərə bilərsiniz</div>
+        <div class="hud-bottom-tip">💡 Ekrana klikləyərək və ya Space düyməsi ilə damarı başqa yerə köçürə bilərsiniz</div>
       </div>
     </div>
   </div>
 
   <script>
     /*
-      Vein Finder (Damar Aşkarlayıcı) - Interactive Simulation & Detection Engine
-      100% Permission-Free Realistic Camera Simulation with Random Vein Generation
-      Supports:
-      1. Live Realistic Skin Camera Simulation (No webcam hardware connection required)
-      2. Dynamic Spot-Switching ("Guya başqa yerə tuturuq - Random Damar")
-      3. Multi-Zone Synthetic Subcutaneous Anatomy (Cubital, Mid-Arm, Wrist, Hand)
-      4. 15-20 cm LED Optical Model + Specular Glare + Inverse-Square Law
+      Vein Finder (Damar Aşkarlayıcı) - Ultra-Sharp GPU-Accelerated Medical Engine
+      No pixelated downsampling grids | 100% Smooth Organic Splines & Glowing Laser
       by Mahammad
     */
 
     let currentDistance = 17.5;
     let currentPWM = 180;
-    let currentCLAHE = 3.5;
+    let veinClarityMultiplier = 1.0;
+    let veinThicknessLevel = 2; // 1: İncə, 2: Normal, 3: Qalın
     let currentMode = "ar_overlay";
-    let currentSource = "camera_sim"; // "camera_sim" or "tissue_lab"
+    let currentSource = "camera_sim";
     let currentZone = "cubital";
     let skinTone = "medium";
     let armNormalizedPos = 0.20;
-    let anatomySeed = Math.floor(Math.random() * 999999);
+    let anatomySeed = 42817;
 
-    // Scanner Center Position
     let scannerCenterX = 320;
     let scannerCenterY = 240;
-
-    // Camera micro-motion simulation (breathing / hand holding camera jitter)
     let cameraTime = 0;
 
     const canvas = document.getElementById("mainCanvas");
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const ctx = canvas.getContext("2d");
 
     let scanTransitionAlpha = 0.0;
     let lastRenderTime = performance.now();
     let frameCounter = 0;
     let currentFPS = 60;
 
-    // Synthetic Anatomy State
-    let vesselPaths = [];
-    generateVenousNetwork(anatomySeed, currentZone);
+    // Organic Vascular Anatomy State
+    let vesselTrees = [];
+    generateSmoothVenousNetwork(anatomySeed, currentZone);
 
-    // Keyboard shortcut: Spacebar triggers fresh random vein scan / moves spot
     window.addEventListener("keydown", (e) => {
       if (e.code === "Space" && e.target.tagName !== "INPUT") {
         e.preventDefault();
@@ -663,76 +655,101 @@
       }
     });
 
-    function generateVenousNetwork(seed, zone) {
-      vesselPaths = [];
+    // -------------------------------------------------------------
+    // Procedural Organic Vein Generator (Smooth Splines & Natural Anatomy)
+    // -------------------------------------------------------------
+    function generateSmoothVenousNetwork(seed, zone) {
+      vesselTrees = [];
       let rng = Math.sin(seed) * 10000;
-      function pseudoRandom() {
+      function rnd() {
         rng = (rng * 9301 + 49297) % 233280;
         return rng / 233280;
       }
 
-      // Zone-specific characteristics
-      let numTrunks, baseWidth, spreadAngle;
+      let numTrunks, baseR, mainSpread;
       if (zone === 'cubital') {
         numTrunks = 3;
-        baseWidth = 7.5;
-        spreadAngle = 0.28;
+        baseR = 7.5;
+        mainSpread = 0.22;
       } else if (zone === 'wrist') {
         numTrunks = 4;
-        baseWidth = 4.2;
-        spreadAngle = 0.12;
+        baseR = 4.2;
+        mainSpread = 0.12;
       } else if (zone === 'hand') {
         numTrunks = 5;
-        baseWidth = 5.2;
-        spreadAngle = 0.55;
+        baseR = 5.0;
+        mainSpread = 0.50;
       } else { // mid_arm
         numTrunks = 3;
-        baseWidth = 6.0;
-        spreadAngle = 0.35;
+        baseR = 6.0;
+        mainSpread = 0.30;
       }
 
+      // Multiply by user thickness setting
+      let thickScale = (veinThicknessLevel === 1 ? 0.75 : (veinThicknessLevel === 3 ? 1.35 : 1.0));
+      baseR *= thickScale;
+
       for (let t = 0; t < numTrunks; t++) {
-        let startX = (scannerCenterX - 180) + pseudoRandom() * 360;
-        let startY = 15 + pseudoRandom() * 25;
-        let angle = Math.PI * 0.45 + (pseudoRandom() - 0.5) * spreadAngle;
+        let startX = (scannerCenterX - 180) + rnd() * 360;
+        let startY = 10;
+        let angle = Math.PI * 0.45 + (rnd() - 0.5) * mainSpread;
+
         let trunk = {
-          points: [{ x: startX, y: startY, r: baseWidth + (pseudoRandom() - 0.5) * 2.2 }],
-          depth: 0.5 + pseudoRandom() * 1.5,
+          points: [{ x: startX, y: startY, r: baseR * (0.85 + rnd() * 0.3) }],
+          depth: 0.5 + rnd() * 1.5,
           branches: []
         };
 
-        let curX = startX;
-        let curY = startY;
-        let curR = trunk.points[0].r;
+        let cx = startX;
+        let cy = startY;
+        let cr = trunk.points[0].r;
 
-        let steps = 44;
-        for (let s = 0; s < steps; s++) {
-          angle += (pseudoRandom() - 0.5) * 0.18;
-          curX += Math.cos(angle) * 11;
-          curY += Math.sin(angle) * 11;
-          curR = Math.max(1.4, curR - 0.08);
+        let numNodes = 10;
+        let stepDist = 48;
 
-          trunk.points.push({ x: curX, y: curY, r: curR });
+        for (let i = 0; i < numNodes; i++) {
+          angle += (rnd() - 0.5) * 0.25;
+          cx += Math.cos(angle) * stepDist;
+          cy += Math.sin(angle) * stepDist;
+          cr = Math.max(1.5 * thickScale, cr - 0.35);
 
-          // Sub-branching
-          if (pseudoRandom() < 0.09 && s > 8) {
-            let bAngle = angle + (pseudoRandom() > 0.5 ? 0.65 : -0.65);
-            let branch = { points: [{ x: curX, y: curY, r: curR * 0.65 }], depth: trunk.depth + 0.4 };
-            let bx = curX, by = curY, br = curR * 0.65;
-            for (let bs = 0; bs < 16; bs++) {
-              bAngle += (pseudoRandom() - 0.5) * 0.22;
-              bx += Math.cos(bAngle) * 9;
-              by += Math.sin(bAngle) * 9;
-              br = Math.max(1.0, br - 0.06);
-              branch.points.push({ x: bx, y: by, r: br });
+          trunk.points.push({ x: cx, y: cy, r: cr });
+
+          // Anatomical Tributary Branches
+          if (rnd() < 0.45 && i > 1 && i < numNodes - 1) {
+            let bAngle = angle + (rnd() > 0.5 ? 0.6 : -0.6);
+            let bPoints = [{ x: cx, y: cy, r: cr * 0.65 }];
+            let bx = cx, by = cy, br = cr * 0.65;
+            for (let j = 0; j < 5; j++) {
+              bAngle += (rnd() - 0.5) * 0.28;
+              bx += Math.cos(bAngle) * 38;
+              by += Math.sin(bAngle) * 38;
+              br = Math.max(1.0 * thickScale, br - 0.3);
+              bPoints.push({ x: bx, y: by, r: br });
             }
-            trunk.branches.push(branch);
+            trunk.branches.push({ points: bPoints, depth: trunk.depth + 0.35 });
           }
         }
-        vesselPaths.push(trunk);
+        vesselTrees.push(trunk);
       }
 
-      // Visual pulse indicator on change
+      // Cubital Fossa: Median Cubital Vein anastomosis (connecting bridge vein)
+      if (zone === 'cubital' && vesselTrees.length >= 2) {
+        let p1 = vesselTrees[0].points[3];
+        let p2 = vesselTrees[1].points[5];
+        if (p1 && p2) {
+          vesselTrees.push({
+            points: [
+              { x: p1.x, y: p1.y, r: 6.0 * thickScale },
+              { x: (p1.x + p2.x)/2 + (rnd()-0.5)*30, y: (p1.y + p2.y)/2 + 20, r: 5.2 * thickScale },
+              { x: p2.x, y: p2.y, r: 5.8 * thickScale }
+            ],
+            depth: 0.8,
+            branches: []
+          });
+        }
+      }
+
       scanTransitionAlpha = 1.0;
     }
 
@@ -745,9 +762,8 @@
       const btn = document.getElementById("btn_" + zone);
       if (btn) btn.classList.add("active");
 
-      // Fresh unique anatomical seed
       anatomySeed = Math.floor(pos * 8000) + Math.floor(Math.random() * 5000);
-      generateVenousNetwork(anatomySeed, currentZone);
+      generateSmoothVenousNetwork(anatomySeed, currentZone);
     }
 
     function onArmClick(e) {
@@ -766,11 +782,10 @@
       if (btn) btn.classList.add("active");
 
       anatomySeed = Math.floor(armNormalizedPos * 10000) + Math.floor(Math.random() * 5000);
-      generateVenousNetwork(anatomySeed, currentZone);
+      generateSmoothVenousNetwork(anatomySeed, currentZone);
     }
 
     function triggerNewSkinScan() {
-      // Switches to a different spot and generates a completely random new vein image!
       const zones = ['cubital', 'mid_arm', 'wrist', 'hand'];
       let nextZone = zones[(zones.indexOf(currentZone) + 1) % zones.length];
       currentZone = nextZone;
@@ -779,13 +794,11 @@
       const btn = document.getElementById("btn_" + currentZone);
       if (btn) btn.classList.add("active");
 
-      // Random anatomical seed
       anatomySeed = Math.floor(Math.random() * 999999);
-      generateVenousNetwork(anatomySeed, currentZone);
+      generateSmoothVenousNetwork(anatomySeed, currentZone);
     }
 
     function onScreenClick(e) {
-      // Move scan hotspot to where user clicked on screen
       const rect = canvas.getBoundingClientRect();
       const clickX = (e.clientX - rect.left) * (canvas.width / rect.width);
       const clickY = (e.clientY - rect.top) * (canvas.height / rect.height);
@@ -793,9 +806,8 @@
       scannerCenterX = clickX;
       scannerCenterY = clickY;
 
-      // Random new vein tree at this clicked location
       anatomySeed = Math.floor(Math.random() * 999999);
-      generateVenousNetwork(anatomySeed, currentZone);
+      generateSmoothVenousNetwork(anatomySeed, currentZone);
     }
 
     function onSkinToneChange(tone) {
@@ -829,16 +841,23 @@
       document.getElementById("pwmVal").textContent = currentPWM;
     }
 
-    function updateCLAHE(val) {
-      currentCLAHE = parseFloat(val);
-      document.getElementById("claheVal").textContent = currentCLAHE.toFixed(1);
+    function updateClarity(val) {
+      veinClarityMultiplier = parseInt(val) / 100.0;
+      document.getElementById("clarityVal").textContent = val + "%";
+    }
+
+    function updateThickness(val) {
+      veinThicknessLevel = parseInt(val);
+      const names = { 1: "İncə", 2: "Normal", 3: "Qalın" };
+      document.getElementById("thicknessVal").textContent = names[veinThicknessLevel];
+      generateSmoothVenousNetwork(anatomySeed, currentZone);
     }
 
     function changeMode(mode) {
       currentMode = mode;
       const titles = {
-        "side_by_side": "(Side-by-Side: Xam Kamera | Emal olunmuş)",
-        "ar_overlay": "(AR Proyektor: Yaşıl Lazer)",
+        "side_by_side": "(Side-by-Side: Xam LED | Aşkarlanmış Damar)",
+        "ar_overlay": "(AR Proyektor: Aydın Yaşıl Lazer)",
         "grayscale": "(Klinik İnvert Qreyskal)",
         "heatmap": "(JET İstilik Xəritəsi)",
         "quad": "(2x2 Quad Diaqnostika)"
@@ -855,16 +874,29 @@
 
     function switchCameraSource(source) {
       currentSource = source;
-      const statusText = document.getElementById("camStatusText");
-      if (source === "camera_sim") {
-        statusText.textContent = "Canlı dəri kamerası aktivdir (Hərəkətli & Random).";
-      } else {
-        statusText.textContent = "Laboratoriya toxuması aktivdir (Statik rejim).";
-      }
     }
 
     // -------------------------------------------------------------
-    // Core Real-Time Rendering & Optical Simulation Engine
+    // Spline Drawing: High-Precision Smooth Curved Lines (No straight segments)
+    // -------------------------------------------------------------
+    function traceSmoothSpline(tctx, points) {
+      if (!points || points.length < 2) return;
+      tctx.beginPath();
+      tctx.moveTo(points[0].x, points[0].y);
+
+      for (let i = 0; i < points.length - 1; i++) {
+        let p0 = points[i];
+        let p1 = points[i+1];
+        let midX = (p0.x + p1.x) / 2;
+        let midY = (p0.y + p1.y) / 2;
+        tctx.quadraticCurveTo(p0.x, p0.y, midX, midY);
+      }
+      let last = points[points.length - 1];
+      tctx.lineTo(last.x, last.y);
+    }
+
+    // -------------------------------------------------------------
+    // Core 60-FPS Ultra-Smooth GPU Render Engine
     // -------------------------------------------------------------
     function renderFrame() {
       requestAnimationFrame(renderFrame);
@@ -875,7 +907,7 @@
         currentFPS = frameCounter;
         frameCounter = 0;
         lastRenderTime = now;
-        document.getElementById("fpsDisplay").textContent = `FPS: ${currentFPS} | ${canvas.width}x${canvas.height}`;
+        document.getElementById("fpsDisplay").textContent = `FPS: ${currentFPS} | ${canvas.width}x${canvas.height} (GPU Sürətləndirilmiş)`;
       }
 
       cameraTime += 0.035;
@@ -883,36 +915,37 @@
       const w = 640;
       const h = 480;
 
-      let offscreen = document.createElement("canvas");
-      offscreen.width = w;
-      offscreen.height = h;
-      let octx = offscreen.getContext("2d");
-
-      // Render Realistic Skin Camera Feed (with slight natural motion if in camera mode)
-      renderRealisticCameraFeed(octx, w, h);
-
-      // Scan transition pulse indicator
-      if (scanTransitionAlpha > 0.01) {
-        octx.save();
-        octx.strokeStyle = `rgba(0, 255, 136, ${scanTransitionAlpha})`;
-        octx.lineWidth = 3;
-        octx.strokeRect(8, 8, w - 16, h - 16);
-        octx.fillStyle = `rgba(0, 255, 136, ${scanTransitionAlpha * 0.12})`;
-        octx.fillRect(8, 8, w - 16, h - 16);
-        octx.restore();
-        scanTransitionAlpha *= 0.88;
+      // Micro-jitter to simulate holding camera by hand
+      let jx = 0, jy = 0;
+      if (currentSource === "camera_sim") {
+        jx = Math.sin(cameraTime * 1.1) * 1.5 + Math.cos(cameraTime * 2.5) * 0.9;
+        jy = Math.cos(cameraTime * 1.3) * 1.2 + Math.sin(cameraTime * 2.8) * 0.7;
       }
 
-      // 2. Process Vein Detection (Stage 2 Pipeline)
-      let imgData = octx.getImageData(0, 0, w, h);
-      let processedData = processVeinDetection(imgData, w, h);
+      let cx = scannerCenterX + jx;
+      let cy = scannerCenterY + jy;
 
-      // 3. Render Final Canvas Output according to mode
       if (currentMode === "side_by_side") {
         ctx.clearRect(0, 0, 1280, 480);
-        ctx.drawImage(offscreen, 0, 0);
-        ctx.putImageData(processedData.arOverlay, 640, 0);
 
+        // LEFT: Raw simulated camera under 15-20cm LED
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, 640, 480);
+        ctx.clip();
+        drawRawSkinView(ctx, cx, cy, jx, jy, 640, 480);
+        ctx.restore();
+
+        // RIGHT: Enhanced Vein Map (AR Laser Glow)
+        ctx.save();
+        ctx.translate(640, 0);
+        ctx.beginPath();
+        ctx.rect(0, 0, 640, 480);
+        ctx.clip();
+        drawARProjectorView(ctx, cx, cy, jx, jy, 640, 480);
+        ctx.restore();
+
+        // Vertical cyan divider
         ctx.strokeStyle = "#00d2d3";
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -922,240 +955,315 @@
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 13px sans-serif";
-        ctx.fillText("XAM DƏRİ KAMERASI (15-20 sm LED)", 14, 28);
-        ctx.fillText("AŞKARLANMIŞ DAMAR XƏRİTƏSİ", 654, 28);
+        ctx.fillText("XAM KAMERA FEEDİ (15-20 sm LED)", 18, 30);
+        ctx.fillText("AŞKARLANMIŞ AYDIN DAMAR XƏRİTƏSİ", 658, 30);
 
       } else if (currentMode === "ar_overlay") {
-        ctx.putImageData(processedData.arOverlay, 0, 0);
+        drawARProjectorView(ctx, cx, cy, jx, jy, w, h);
       } else if (currentMode === "grayscale") {
-        ctx.putImageData(processedData.clinicalGray, 0, 0);
+        drawClinicalGrayscaleView(ctx, cx, cy, jx, jy, w, h);
       } else if (currentMode === "heatmap") {
-        ctx.putImageData(processedData.heatmap, 0, 0);
+        drawHeatmapView(ctx, cx, cy, jx, jy, w, h);
       } else if (currentMode === "quad") {
-        renderQuadView(ctx, offscreen, processedData, w, h);
+        drawQuadView(ctx, cx, cy, jx, jy, w, h);
+      }
+
+      // Visual pulse when changing spots
+      if (scanTransitionAlpha > 0.01) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(0, 255, 136, ${scanTransitionAlpha})`;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(4, 4, canvas.width - 8, canvas.height - 8);
+        ctx.fillStyle = `rgba(0, 255, 136, ${scanTransitionAlpha * 0.15})`;
+        ctx.fillRect(4, 4, canvas.width - 8, canvas.height - 8);
+        ctx.restore();
+        scanTransitionAlpha *= 0.88;
       }
     }
 
-    function renderRealisticCameraFeed(octx, w, h) {
-      // Natural microscopic hand camera jitter
-      let jitterX = 0;
-      let jitterY = 0;
-      if (currentSource === "camera_sim") {
-        jitterX = Math.sin(cameraTime * 1.2) * 1.8 + Math.cos(cameraTime * 2.7) * 1.0;
-        jitterY = Math.cos(cameraTime * 1.5) * 1.5 + Math.sin(cameraTime * 3.1) * 0.8;
-      }
-
-      let centerX = scannerCenterX + jitterX;
-      let centerY = scannerCenterY + jitterY;
-
-      // Skin Tone Palette
+    // -------------------------------------------------------------
+    // View 1: Raw Simulated Skin under 15-20 cm LED
+    // -------------------------------------------------------------
+    function drawRawSkinView(tctx, cx, cy, jx, jy, w, h) {
+      // Smooth skin base
       let c1 = "#d89c7d", c2 = "#b36b4e";
-      if (skinTone === "fair") {
-        c1 = "#eec3a8"; c2 = "#c98f72";
-      } else if (skinTone === "dark") {
-        c1 = "#945c3d"; c2 = "#6c3b24";
-      }
+      if (skinTone === "fair") { c1 = "#eec3a8"; c2 = "#c98f72"; }
+      else if (skinTone === "dark") { c1 = "#945c3d"; c2 = "#6c3b24"; }
 
-      // 1. Draw base realistic skin texture
-      let skinGrad = octx.createRadialGradient(centerX, centerY, 30, centerX, centerY, 380);
+      let skinGrad = tctx.createRadialGradient(cx, cy, 30, cx, cy, 380);
       skinGrad.addColorStop(0, c1);
       skinGrad.addColorStop(1, c2);
-      octx.fillStyle = skinGrad;
-      octx.fillRect(0, 0, w, h);
+      tctx.fillStyle = skinGrad;
+      tctx.fillRect(0, 0, w, h);
 
-      // Fine dermal micro-texture
-      drawDermalTexture(octx, w, h);
-
-      // 2. Draw Subcutaneous Veins (Absorbing NIR light - darker channels)
-      octx.save();
-      octx.translate(jitterX, jitterY);
-      vesselPaths.forEach(trunk => {
-        drawVeinPath(octx, trunk.points, trunk.depth, 0.82);
-        trunk.branches.forEach(b => drawVeinPath(octx, b.points, b.depth, 0.82));
+      // Dark Subcutaneous Veins (Absorbing light)
+      tctx.save();
+      tctx.translate(jx, jy);
+      vesselTrees.forEach(trunk => {
+        drawRawVeinTrunk(tctx, trunk);
       });
-      octx.restore();
+      tctx.restore();
 
-      // 3. 15-20 cm LED Illumination Spotlight & Glare
-      applyLEDSpotlightToCanvas(octx, w, h, centerX, centerY);
+      // Optical LED Spotlight & Glare
+      drawOpticalLEDLighting(tctx, cx, cy, w, h);
     }
 
-    function drawDermalTexture(octx, w, h) {
-      // Light grain overlay for realistic skin pores
-      octx.fillStyle = "rgba(0, 0, 0, 0.03)";
-      for (let i = 0; i < 400; i++) {
-        let rx = (Math.sin(i * 12.3) * 0.5 + 0.5) * w;
-        let ry = (Math.cos(i * 34.5) * 0.5 + 0.5) * h;
-        octx.fillRect(rx, ry, 2, 2);
-      }
-    }
+    function drawRawVeinTrunk(tctx, trunk) {
+      let r = trunk.points[0].r;
+      let alpha = Math.max(0.30, 0.70 - trunk.depth * 0.15);
 
-    function applyLEDSpotlightToCanvas(octx, w, h, cx, cy) {
-      let d = currentDistance;
-      let pwmNorm = currentPWM / 255.0;
+      tctx.save();
+      tctx.lineCap = "round";
+      tctx.lineJoin = "round";
+      tctx.strokeStyle = `rgba(62, 22, 18, ${alpha})`;
+      tctx.lineWidth = r * 1.8;
+      tctx.filter = `blur(${Math.max(1, trunk.depth * 2.2)}px)`;
+      traceSmoothSpline(tctx, trunk.points);
+      tctx.stroke();
 
-      let distFactor = Math.pow(17.5 / d, 2.0);
-      let beamRadius = (d / 17.5) * 310;
-
-      let ledGrad = octx.createRadialGradient(cx, cy, 15, cx, cy, beamRadius);
-      let centerAlpha = Math.min(1.0, pwmNorm * distFactor * 0.95);
-      let edgeAlpha = Math.max(0.05, centerAlpha * 0.40);
-
-      ledGrad.addColorStop(0, `rgba(255, 255, 255, ${centerAlpha})`);
-      ledGrad.addColorStop(0.6, `rgba(220, 200, 180, ${edgeAlpha})`);
-      ledGrad.addColorStop(1, `rgba(15, 10, 10, ${0.85 - edgeAlpha * 0.5})`);
-
-      octx.globalCompositeOperation = "multiply";
-      octx.fillStyle = ledGrad;
-      octx.fillRect(0, 0, w, h);
-
-      // Specular Glare when LED is too close (<15 cm)
-      if (d < 16.0 || currentPWM > 205) {
-        let glarePower = (Math.max(0, 16.0 - d) / 6.0) + (Math.max(0, currentPWM - 200) / 100.0);
-        let glareGrad = octx.createRadialGradient(cx, cy, 0, cx, cy, 95);
-        glareGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.95, glarePower * 0.85)})`);
-        glareGrad.addColorStop(0.5, `rgba(255, 240, 230, ${glarePower * 0.3})`);
-        glareGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
-
-        octx.globalCompositeOperation = "screen";
-        octx.fillStyle = glareGrad;
-        octx.fillRect(0, 0, w, h);
-      }
-
-      octx.globalCompositeOperation = "source-over";
-    }
-
-    function drawVeinPath(octx, points, depth, alphaMult = 0.82) {
-      if (!points || points.length < 2) return;
-      octx.save();
-      octx.filter = `blur(${depth * 2.2}px)`;
-      octx.strokeStyle = `rgba(65, 24, 20, ${Math.max(0.35, alphaMult - depth * 0.18)})`;
-      octx.lineCap = "round";
-      octx.lineJoin = "round";
-
-      for (let i = 0; i < points.length - 1; i++) {
-        octx.lineWidth = points[i].r * 2.0;
-        octx.beginPath();
-        octx.moveTo(points[i].x, points[i].y);
-        octx.lineTo(points[i+1].x, points[i+1].y);
-        octx.stroke();
-      }
-      octx.restore();
+      trunk.branches.forEach(b => {
+        tctx.lineWidth = b.points[0].r * 1.7;
+        tctx.strokeStyle = `rgba(62, 22, 18, ${alpha * 0.85})`;
+        tctx.filter = `blur(${Math.max(1, b.depth * 2.2)}px)`;
+        traceSmoothSpline(tctx, b.points);
+        tctx.stroke();
+      });
+      tctx.restore();
     }
 
     // -------------------------------------------------------------
-    // Stage 2: Real-Time Vein Detection Pipeline (JS)
+    // View 2: High-Contrast AR Projector (Electric Neon Emerald Laser)
+    // ZERO PIXELATION | Razor Sharp Glow
     // -------------------------------------------------------------
-    function processVeinDetection(imgData, w, h) {
-      const src = imgData.data;
-      const gray = new Float32Array(w * h);
+    function drawARProjectorView(tctx, cx, cy, jx, jy, w, h) {
+      // Draw background skin view
+      drawRawSkinView(tctx, cx, cy, jx, jy, w, h);
 
-      // 1. Channel selection (0.72*R + 0.28*G)
-      for (let i = 0, j = 0; i < src.length; i += 4, j++) {
-        let r = src[i];
-        let g = src[i+1];
-        gray[j] = 0.72 * r + 0.28 * g;
-      }
+      // Project electric fluorescent green veins over skin
+      tctx.save();
+      tctx.translate(jx, jy);
 
-      // 2. Illumination background subtraction (downsample 8x)
-      const ds = 8;
-      const dw = Math.floor(w / ds);
-      const dh = Math.floor(h / ds);
-      const down = new Float32Array(dw * dh);
+      let gain = veinClarityMultiplier;
 
-      for (let dy = 0; dy < dh; dy++) {
-        for (let dx = 0; dx < dw; dx++) {
-          down[dy * dw + dx] = gray[(dy * ds) * w + (dx * ds)];
-        }
-      }
+      vesselTrees.forEach(trunk => {
+        drawLuminousLaserVein(tctx, trunk.points, trunk.points[0].r, gain);
+        trunk.branches.forEach(b => {
+          drawLuminousLaserVein(tctx, b.points, b.points[0].r, gain * 0.9);
+        });
+      });
 
-      // 3. Normalized image + CLAHE
-      const veinSig = new Uint8ClampedArray(w * h);
-      const clipMultiplier = currentCLAHE * 1.7;
-
-      for (let y = 0; y < h; y++) {
-        let dy = Math.min(dh - 1, Math.floor(y / ds));
-        let rowOffset = y * w;
-        for (let x = 0; x < w; x++) {
-          let dx = Math.min(dw - 1, Math.floor(x / ds));
-          let bgVal = down[dy * dw + dx];
-          let diff = bgVal - gray[rowOffset + x];
-          let val = Math.max(0, diff * clipMultiplier);
-          veinSig[rowOffset + x] = Math.min(255, val);
-        }
-      }
-
-      // Create AR Overlay & Color Maps
-      const arOverlay = ctx.createImageData(w, h);
-      const clinicalGray = ctx.createImageData(w, h);
-      const heatmap = ctx.createImageData(w, h);
-
-      const ar = arOverlay.data;
-      const cg = clinicalGray.data;
-      const hm = heatmap.data;
-
-      for (let i = 0, j = 0; i < src.length; i += 4, j++) {
-        let v = veinSig[j];
-        let alpha = Math.min(1.0, v / 155.0);
-
-        // Electric Emerald Green Laser Projection (B=30, G=255, R=80)
-        ar[i]   = (1.0 - alpha) * src[i]   + alpha * 50;
-        ar[i+1] = (1.0 - alpha) * src[i+1] + alpha * 255;
-        ar[i+2] = (1.0 - alpha) * src[i+2] + alpha * 80;
-        ar[i+3] = 255;
-
-        // Clinical High-Contrast Grayscale
-        cg[i] = cg[i+1] = cg[i+2] = v;
-        cg[i+3] = 255;
-
-        // JET Heatmap
-        let normV = v / 255.0;
-        let r = Math.min(1.0, Math.max(0.0, 1.5 - Math.abs(4.0 * normV - 3.0)));
-        let g = Math.min(1.0, Math.max(0.0, 1.5 - Math.abs(4.0 * normV - 2.0)));
-        let b = Math.min(1.0, Math.max(0.0, 1.5 - Math.abs(4.0 * normV - 1.0)));
-
-        hm[i]   = r * 255;
-        hm[i+1] = g * 255;
-        hm[i+2] = b * 255;
-        hm[i+3] = 255;
-      }
-
-      return { arOverlay, clinicalGray, heatmap };
+      tctx.restore();
     }
 
-    function renderQuadView(tctx, offscreen, processed, w, h) {
-      tctx.drawImage(offscreen, 0, 0, w/2, h/2);
+    function drawLuminousLaserVein(tctx, points, baseR, gain) {
+      tctx.save();
+      tctx.lineCap = "round";
+      tctx.lineJoin = "round";
 
-      let smallAR = document.createElement("canvas");
-      smallAR.width = w; smallAR.height = h;
-      smallAR.getContext("2d").putImageData(processed.arOverlay, 0, 0);
-      tctx.drawImage(smallAR, w/2, h/2, w/2, h/2);
+      // 1. Outer Laser Aura Glow (Soft Emerald green)
+      tctx.shadowColor = "#00ff88";
+      tctx.shadowBlur = 14 * gain;
+      tctx.strokeStyle = `rgba(0, 255, 136, ${Math.min(1.0, 0.45 * gain)})`;
+      tctx.lineWidth = baseR * 2.4;
+      traceSmoothSpline(tctx, points);
+      tctx.stroke();
 
-      let smallGray = document.createElement("canvas");
-      smallGray.width = w; smallGray.height = h;
-      smallGray.getContext("2d").putImageData(processed.clinicalGray, 0, 0);
-      tctx.drawImage(smallGray, 0, h/2, w/2, h/2);
+      // 2. Main High-Intensity Laser Beam
+      tctx.shadowBlur = 6 * gain;
+      tctx.strokeStyle = `rgba(57, 255, 20, ${Math.min(1.0, 0.90 * gain)})`;
+      tctx.lineWidth = baseR * 1.6;
+      traceSmoothSpline(tctx, points);
+      tctx.stroke();
 
-      let smallHeat = document.createElement("canvas");
-      smallHeat.width = w; smallHeat.height = h;
-      smallHeat.getContext("2d").putImageData(processed.heatmap, 0, 0);
-      tctx.drawImage(smallHeat, w/2, 0, w/2, h/2);
+      // 3. Ultra-Bright White/Mint Luminescent Core
+      tctx.shadowBlur = 0;
+      tctx.strokeStyle = `rgba(220, 255, 235, ${Math.min(1.0, 0.95 * gain)})`;
+      tctx.lineWidth = Math.max(1.5, baseR * 0.55);
+      traceSmoothSpline(tctx, points);
+      tctx.stroke();
 
+      tctx.restore();
+    }
+
+    // -------------------------------------------------------------
+    // View 3: Clinical Inverted Grayscale (High Contrast Catheter Guide)
+    // -------------------------------------------------------------
+    function drawClinicalGrayscaleView(tctx, cx, cy, jx, jy, w, h) {
+      tctx.fillStyle = "#03060c";
+      tctx.fillRect(0, 0, w, h);
+
+      tctx.save();
+      tctx.translate(jx, jy);
+
+      let gain = veinClarityMultiplier;
+      vesselTrees.forEach(trunk => {
+        let r = trunk.points[0].r;
+
+        // Bright white veins on pitch dark background
+        tctx.save();
+        tctx.lineCap = "round";
+        tctx.lineJoin = "round";
+        tctx.shadowColor = "#38bdf8";
+        tctx.shadowBlur = 8;
+        tctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(1.0, 0.95 * gain)})`;
+        tctx.lineWidth = r * 1.8;
+        traceSmoothSpline(tctx, trunk.points);
+        tctx.stroke();
+
+        trunk.branches.forEach(b => {
+          tctx.lineWidth = b.points[0].r * 1.6;
+          traceSmoothSpline(tctx, b.points);
+          tctx.stroke();
+        });
+        tctx.restore();
+      });
+
+      tctx.restore();
+    }
+
+    // -------------------------------------------------------------
+    // View 4: JET False-Color Heatmap (Depth & Signal Confidence)
+    // -------------------------------------------------------------
+    function drawHeatmapView(tctx, cx, cy, jx, jy, w, h) {
+      // Dark navy background
+      let heatBg = tctx.createRadialGradient(cx, cy, 30, cx, cy, 360);
+      heatBg.addColorStop(0, "#0a192f");
+      heatBg.addColorStop(1, "#020c1b");
+      tctx.fillStyle = heatBg;
+      tctx.fillRect(0, 0, w, h);
+
+      tctx.save();
+      tctx.translate(jx, jy);
+
+      vesselTrees.forEach((trunk, idx) => {
+        let r = trunk.points[0].r;
+        let color = idx % 2 === 0 ? "#ff4757" : "#ffa502";
+
+        tctx.save();
+        tctx.lineCap = "round";
+        tctx.lineJoin = "round";
+        tctx.shadowColor = color;
+        tctx.shadowBlur = 12;
+        tctx.strokeStyle = color;
+        tctx.lineWidth = r * 1.9;
+        traceSmoothSpline(tctx, trunk.points);
+        tctx.stroke();
+
+        trunk.branches.forEach(b => {
+          tctx.strokeStyle = "#2ed573";
+          tctx.shadowColor = "#2ed573";
+          tctx.lineWidth = b.points[0].r * 1.6;
+          traceSmoothSpline(tctx, b.points);
+          tctx.stroke();
+        });
+        tctx.restore();
+      });
+
+      tctx.restore();
+    }
+
+    // -------------------------------------------------------------
+    // View 5: 2x2 Quad Diagnostic View
+    // -------------------------------------------------------------
+    function drawQuadView(tctx, cx, cy, jx, jy, w, h) {
+      tctx.clearRect(0, 0, w, h);
+
+      // Q1 (Top-Left): Raw Skin Camera
+      tctx.save();
+      tctx.beginPath();
+      tctx.rect(0, 0, w/2, h/2);
+      tctx.clip();
+      tctx.scale(0.5, 0.5);
+      drawRawSkinView(tctx, cx, cy, jx, jy, w, h);
+      tctx.restore();
+
+      // Q2 (Top-Right): JET Heatmap
+      tctx.save();
+      tctx.translate(w/2, 0);
+      tctx.beginPath();
+      tctx.rect(0, 0, w/2, h/2);
+      tctx.clip();
+      tctx.scale(0.5, 0.5);
+      drawHeatmapView(tctx, cx, cy, jx, jy, w, h);
+      tctx.restore();
+
+      // Q3 (Bottom-Left): Clinical Grayscale
+      tctx.save();
+      tctx.translate(0, h/2);
+      tctx.beginPath();
+      tctx.rect(0, 0, w/2, h/2);
+      tctx.clip();
+      tctx.scale(0.5, 0.5);
+      drawClinicalGrayscaleView(tctx, cx, cy, jx, jy, w, h);
+      tctx.restore();
+
+      // Q4 (Bottom-Right): AR Emerald Laser Projection
+      tctx.save();
+      tctx.translate(w/2, h/2);
+      tctx.beginPath();
+      tctx.rect(0, 0, w/2, h/2);
+      tctx.clip();
+      tctx.scale(0.5, 0.5);
+      drawARProjectorView(tctx, cx, cy, jx, jy, w, h);
+      tctx.restore();
+
+      // Grid dividers
       tctx.strokeStyle = "#00d2d3";
-      tctx.lineWidth = 1;
+      tctx.lineWidth = 1.5;
       tctx.beginPath();
       tctx.moveTo(w/2, 0); tctx.lineTo(w/2, h);
       tctx.moveTo(0, h/2); tctx.lineTo(w, h/2);
       tctx.stroke();
 
-      tctx.fillStyle = "#fff";
+      tctx.fillStyle = "#ffffff";
       tctx.font = "bold 11px sans-serif";
-      tctx.fillText("1. Xam Feed", 8, 16);
-      tctx.fillText("2. JET İstilik", w/2 + 8, 16);
-      tctx.fillText("3. İnvert Qreyskal", 8, h/2 + 16);
-      tctx.fillText("4. AR Proyektor", w/2 + 8, h/2 + 16);
+      tctx.fillText("1. Xam LED Feed", 10, 20);
+      tctx.fillText("2. JET Dərinlik Xəritəsi", w/2 + 10, 20);
+      tctx.fillText("3. İnvert Qreyskal", 10, h/2 + 20);
+      tctx.fillText("4. AR Lazer Örtüyü", w/2 + 10, h/2 + 20);
     }
 
-    // Start render loop
+    // -------------------------------------------------------------
+    // Physical 15-20 cm LED Illumination & Specular Glare Model
+    // -------------------------------------------------------------
+    function drawOpticalLEDLighting(tctx, cx, cy, w, h) {
+      let d = currentDistance;
+      let pwmNorm = currentPWM / 255.0;
+
+      // Inverse-square law factor: (17.5 / d)^2
+      let distFactor = Math.pow(17.5 / d, 2.0);
+      let beamRadius = (d / 17.5) * 310;
+
+      // Ultra-smooth radial gradient
+      let ledGrad = tctx.createRadialGradient(cx, cy, 15, cx, cy, beamRadius);
+      let centerAlpha = Math.min(1.0, pwmNorm * distFactor * 0.95);
+      let edgeAlpha = Math.max(0.04, centerAlpha * 0.38);
+
+      ledGrad.addColorStop(0, `rgba(255, 255, 255, ${centerAlpha})`);
+      ledGrad.addColorStop(0.65, `rgba(220, 200, 180, ${edgeAlpha})`);
+      ledGrad.addColorStop(1, `rgba(10, 8, 8, ${0.85 - edgeAlpha * 0.5})`);
+
+      tctx.globalCompositeOperation = "multiply";
+      tctx.fillStyle = ledGrad;
+      tctx.fillRect(0, 0, w, h);
+
+      // Specular glare when too close (<15 cm)
+      if (d < 16.0 || currentPWM > 205) {
+        let glarePower = (Math.max(0, 16.0 - d) / 6.0) + (Math.max(0, currentPWM - 200) / 100.0);
+        let glareGrad = tctx.createRadialGradient(cx, cy, 0, cx, cy, 95);
+        glareGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.95, glarePower * 0.85)})`);
+        glareGrad.addColorStop(0.5, `rgba(255, 240, 230, ${glarePower * 0.3})`);
+        glareGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+        tctx.globalCompositeOperation = "screen";
+        tctx.fillStyle = glareGrad;
+        tctx.fillRect(0, 0, w, h);
+      }
+
+      tctx.globalCompositeOperation = "source-over";
+    }
+
+    // Start 60-FPS loop
     requestAnimationFrame(renderFrame);
   </script>
 </body>
